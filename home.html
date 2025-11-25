@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neon Nexus | Home</title>
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg-primary: #030303;
+        --neon-cyan: #00f5ff;
+        --neon-pink: #ff00f5;
+        --text-muted: #a0a8b7;
+        --card-bg: rgba(255, 255, 255, 0.04);
+        --gradient: linear-gradient(135deg, #00f5ff 0%, #ff00f5 100%);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: radial-gradient(circle at 25% 20%, rgba(0, 245, 255, 0.14), transparent 40%),
+          radial-gradient(circle at 70% 10%, rgba(255, 0, 245, 0.12), transparent 35%),
+          var(--bg-primary);
+        color: #f5f6fb;
+        min-height: 100vh;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        backdrop-filter: blur(16px);
+        background: rgba(3, 3, 3, 0.85);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        z-index: 10;
+      }
+
+      .nav {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem clamp(1rem, 4vw, 3rem);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .logo {
+        font-family: 'Orbitron', sans-serif;
+        letter-spacing: 0.15em;
+        font-size: clamp(1rem, 3vw, 1.1rem);
+      }
+
+      .logo span {
+        color: var(--neon-cyan);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-size: 0.95rem;
+      }
+
+      .nav-links a {
+        color: var(--text-muted);
+        text-decoration: none;
+        padding: 0.35rem 0.85rem;
+        border-radius: 999px;
+        transition: color 150ms ease, background 150ms ease, box-shadow 150ms ease;
+      }
+
+      .nav-links a:hover {
+        color: #fff;
+      }
+
+      .nav-links a.active {
+        color: var(--neon-cyan);
+        background: rgba(0, 245, 255, 0.12);
+        box-shadow: 0 0 12px rgba(0, 245, 255, 0.28);
+      }
+
+      main {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: clamp(1.5rem, 5vw, 4rem);
+        display: flex;
+        flex-direction: column;
+        gap: clamp(2rem, 5vw, 4rem);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        align-items: center;
+        background: linear-gradient(135deg, rgba(0, 245, 255, 0.12), rgba(255, 0, 245, 0.12));
+        border-radius: 1.75rem;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        padding: clamp(2rem, 6vw, 4rem);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::after {
+        content: '';
+        position: absolute;
+        inset: auto auto -60% 50%;
+        width: 480px;
+        height: 480px;
+        background: radial-gradient(circle, rgba(255, 0, 245, 0.35), transparent 70%);
+        filter: blur(60px);
+        z-index: 0;
+      }
+
+      .hero-text,
+      .hero-media {
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-text h1 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: clamp(2rem, 7vw, 3.8rem);
+        line-height: 1.1;
+        margin: 0 0 1rem;
+      }
+
+      .hero-text h1 span {
+        color: var(--neon-pink);
+      }
+
+      .hero-text p {
+        color: var(--text-muted);
+        font-size: 1.05rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .hero-cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .btn {
+        border: none;
+        padding: 0.7rem 1.5rem;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        letter-spacing: 0.05em;
+        cursor: pointer;
+        text-transform: uppercase;
+        background: transparent;
+        color: var(--neon-cyan);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        transition: transform 150ms ease, box-shadow 150ms ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn.primary {
+        background: var(--gradient);
+        color: #030303;
+        border: none;
+        box-shadow: 0 0 18px rgba(255, 0, 245, 0.45);
+      }
+
+      .glass-card {
+        background: var(--card-bg);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 1.5rem;
+        padding: clamp(1.25rem, 4vw, 2rem);
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+        align-items: center;
+      }
+
+      .section-head h2 {
+        font-family: 'Orbitron', sans-serif;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        font-size: 1.1rem;
+        color: var(--neon-cyan);
+      }
+
+      .section-head p {
+        margin: 0;
+        color: var(--text-muted);
+        max-width: 48ch;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.25rem;
+      }
+
+      .feature-card h3 {
+        margin: 0;
+        font-size: 1.1rem;
+      }
+
+      .feature-card p {
+        margin: 0;
+        color: var(--text-muted);
+      }
+
+      .split {
+        display: grid;
+        gap: 1.5rem;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      }
+
+      .list {
+        display: grid;
+        gap: 0.85rem;
+      }
+
+      .list-item {
+        display: flex;
+        gap: 0.75rem;
+        align-items: flex-start;
+      }
+
+      .list-item span {
+        font-size: 1.25rem;
+      }
+
+      .stats {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .stat {
+        flex: 1;
+        min-width: 140px;
+      }
+
+      .stat strong {
+        display: block;
+        font-size: clamp(1.8rem, 5vw, 2.6rem);
+        color: var(--neon-cyan);
+      }
+
+      footer {
+        margin-top: 2rem;
+        padding: 2rem;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 640px) {
+        .nav {
+          flex-direction: column;
+        }
+
+        .nav-links {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="nav">
+        <div class="logo">
+          NEON<span>NEXUS</span>
+        </div>
+        <div class="nav-links">
+          <a href="home.html" class="active">Home</a>
+          <a href="index.html">Shop</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <a class="btn primary" href="index.html">Enter Store</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-text">
+          <p class="btn" style="margin-bottom: 1rem; border-style: dashed">Player-first marketplace</p>
+          <h1>
+            The neon hub for <span>online game drops</span>
+          </h1>
+          <p>
+            Discover curated online titles, upgrades, and in-game currencies built to
+            sync seamlessly with your digital life. Instant keys, safe wallets, and a
+            UI that feels like your favorite HUD.
+          </p>
+          <div class="hero-cta">
+            <a class="btn primary" href="index.html">Start shopping</a>
+            <a class="btn" href="#why" style="border-style: dashed">Why Neon Nexus?</a>
+          </div>
+        </div>
+        <div class="hero-media glass-card">
+          <p style="margin: 0; color: var(--text-muted)">LIVE STATUS</p>
+          <div class="stats">
+            <div class="stat">
+              <strong>2.4M</strong>
+              <span>Players synced</span>
+            </div>
+            <div class="stat">
+              <strong>640+</strong>
+              <span>Online titles</span>
+            </div>
+            <div class="stat">
+              <strong>98%</strong>
+              <span>Satisfaction</span>
+            </div>
+          </div>
+          <p style="margin: 0; color: var(--text-muted); font-size: 0.95rem">
+            Updated in real time across the Nexus.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head" id="why">
+          <h2>Why neon nexus</h2>
+          <p>
+            Built with the same care we expect from a perfect live-service drop:
+            instant delivery, transparent pricing, and adaptive UX that works on any
+            device.
+          </p>
+        </div>
+        <div class="feature-grid">
+          <article class="glass-card feature-card">
+            <h3>Verified publishers</h3>
+            <p>Every title undergoes multi-point verification plus community scoring.</p>
+          </article>
+          <article class="glass-card feature-card">
+            <h3>Instant activation</h3>
+            <p>Auto-sync keys to Steam, Xbox, PlayStation, and cloud libraries.</p>
+          </article>
+          <article class="glass-card feature-card">
+            <h3>NeoPay wallet</h3>
+            <p>Split payments, protect purchases, and unlock exclusive neon cosmetics.</p>
+          </article>
+          <article class="glass-card feature-card">
+            <h3>Community mode</h3>
+            <p>Follow curators, build wishlists, and get alerts the moment drops go live.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="split">
+        <div class="glass-card">
+          <h3 style="margin-top: 0">One UI, all devices</h3>
+          <p style="color: var(--text-muted)">
+            Responsive, neon-infused layouts adapt to desktop command centers, tablets,
+            or handhelds. Built with accessibility toggles that keep contrast perfect.
+          </p>
+          <div class="list">
+            <div class="list-item">
+              <span>💠</span>
+              <div>
+                <strong>Adaptive cards</strong>
+                <p style="margin: 0; color: var(--text-muted)">Collections auto-flow with your screen.</p>
+              </div>
+            </div>
+            <div class="list-item">
+              <span>🛰️</span>
+              <div>
+                <strong>Cloud sync</strong>
+                <p style="margin: 0; color: var(--text-muted)">Sessions pick up where you left off.</p>
+              </div>
+            </div>
+            <div class="list-item">
+              <span>🛡️</span>
+              <div>
+                <strong>Secure checkout</strong>
+                <p style="margin: 0; color: var(--text-muted)">Biometric-ready, tokenized, and fast.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="glass-card">
+          <h3 style="margin-top: 0">Player pathway</h3>
+          <ol style="margin: 0; padding-left: 1.25rem; color: var(--text-muted); display: grid; gap: 0.5rem">
+            <li>Browse trending drops or search for specific titles.</li>
+            <li>Activate bundles with NeoPay to split payments.</li>
+            <li>Sync instantly with your platform of choice.</li>
+            <li>Track delivery, perks, and community events.</li>
+          </ol>
+          <a class="btn primary" href="index.html" style="margin-top: 1.5rem">Browse drops</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Neon Nexus • Stay luminous.
+    </footer>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
+

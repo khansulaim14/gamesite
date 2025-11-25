@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neon Nexus | Game Shop</title>
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg-primary: #040404;
+        --bg-secondary: #0d0d0d;
+        --neon-cyan: #00f5ff;
+        --neon-pink: #ff00f5;
+        --text-muted: #9ea6b4;
+        --card-bg: rgba(255, 255, 255, 0.04);
+        --gradient: linear-gradient(135deg, #00f5ff 0%, #ff00f5 100%);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont,
+          'Segoe UI', sans-serif;
+        background: radial-gradient(circle at top, rgba(0, 245, 255, 0.08), transparent 55%),
+          radial-gradient(circle at 30% 20%, rgba(255, 0, 245, 0.12), transparent 35%),
+          var(--bg-primary);
+        color: #f5f6fb;
+        min-height: 100vh;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        backdrop-filter: blur(20px);
+        background: rgba(4, 4, 4, 0.8);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        z-index: 10;
+      }
+
+      .nav {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem clamp(1rem, 4vw, 3rem);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .logo {
+        font-family: 'Orbitron', 'Inter', sans-serif;
+        letter-spacing: 0.15em;
+        font-size: clamp(1rem, 3vw, 1.2rem);
+      }
+
+      .logo span {
+        color: var(--neon-cyan);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        font-size: 0.95rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--text-muted);
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        transition: color 150ms ease, background 150ms ease, box-shadow 150ms ease;
+      }
+
+      .nav-links a:hover {
+        color: #fff;
+      }
+
+      .nav-links a.active {
+        color: var(--neon-cyan);
+        background: rgba(0, 245, 255, 0.08);
+        box-shadow: 0 0 12px rgba(0, 245, 255, 0.3);
+      }
+
+      .nav-actions {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+      }
+
+      .btn {
+        border: none;
+        padding: 0.65rem 1.25rem;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        letter-spacing: 0.05em;
+        cursor: pointer;
+        transition: transform 150ms ease, box-shadow 150ms ease;
+        background: transparent;
+        color: var(--neon-cyan);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .btn.primary {
+        background: var(--gradient);
+        color: #040404;
+        border: none;
+        box-shadow: 0 0 18px rgba(255, 0, 245, 0.45);
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      main {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: clamp(1.5rem, 5vw, 4rem);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        align-items: center;
+        padding: clamp(2rem, 6vw, 4rem);
+        background: linear-gradient(135deg, rgba(0, 245, 255, 0.08), rgba(255, 0, 245, 0.08));
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 1.5rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::after {
+        content: '';
+        position: absolute;
+        inset: 2rem auto auto 60%;
+        width: 350px;
+        height: 350px;
+        background: radial-gradient(circle, rgba(255, 0, 245, 0.35), transparent 65%);
+        filter: blur(40px);
+        z-index: 0;
+      }
+
+      .hero-text {
+        position: relative;
+        z-index: 1;
+      }
+
+      h1 {
+        font-family: 'Orbitron', 'Inter', sans-serif;
+        font-size: clamp(2rem, 7vw, 3.75rem);
+        line-height: 1.1;
+        margin: 0 0 1rem;
+        color: #fefefe;
+      }
+
+      h1 span {
+        color: var(--neon-pink);
+      }
+
+      .hero p {
+        color: var(--text-muted);
+        font-size: clamp(1rem, 2vw, 1.15rem);
+        margin-bottom: 1.5rem;
+        max-width: 36ch;
+      }
+
+      .hero-cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .hero-card {
+        position: relative;
+        z-index: 1;
+        background: rgba(0, 0, 0, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 1.25rem;
+        padding: 1.5rem;
+        display: grid;
+        gap: 1rem;
+      }
+
+      .hero-stats {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .stat {
+        text-align: center;
+        flex: 1;
+      }
+
+      .stat strong {
+        font-size: clamp(1.5rem, 5vw, 2.4rem);
+        color: var(--neon-cyan);
+        display: block;
+      }
+
+      .stat span {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      section {
+        margin-top: clamp(2rem, 6vw, 4rem);
+      }
+
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .section-head h2 {
+        font-family: 'Orbitron', sans-serif;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        font-size: 1.2rem;
+        color: var(--neon-cyan);
+        margin: 0;
+      }
+
+      .section-head p {
+        margin: 0;
+        color: var(--text-muted);
+      }
+
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .chip {
+        padding: 0.45rem 0.9rem;
+        border-radius: 999px;
+        background: var(--card-bg);
+        color: #fefefe;
+        cursor: pointer;
+        font-size: 0.9rem;
+        border: 1px solid transparent;
+        transition: border 150ms, color 150ms;
+      }
+
+      .chip.active {
+        border-color: var(--neon-pink);
+        color: var(--neon-pink);
+        box-shadow: 0 0 12px rgba(255, 0, 245, 0.4);
+      }
+
+      .games-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.25rem;
+      }
+
+      .genre-section {
+        margin-top: clamp(2rem, 6vw, 4rem);
+        display: grid;
+        gap: 1.5rem;
+      }
+
+      .genre-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.25rem;
+      }
+
+      .genre-card {
+        background: var(--card-bg);
+        border-radius: 1.25rem;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .genre-card h3 {
+        margin: 0;
+        font-family: 'Orbitron', sans-serif;
+        letter-spacing: 0.08em;
+        color: var(--neon-cyan);
+        text-transform: uppercase;
+        font-size: 1rem;
+      }
+
+      .genre-card p {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      .genre-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+      }
+
+      .genre-list li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.6rem 0.75rem;
+        border-radius: 0.85rem;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        font-size: 0.9rem;
+      }
+
+      .genre-list li span {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+      }
+
+      .game-card {
+        background: var(--card-bg);
+        border-radius: 1rem;
+        padding: 1.25rem;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        transition: transform 180ms ease, border 180ms ease, box-shadow 180ms ease;
+        min-height: 260px;
+        position: relative;
+        isolation: isolate;
+      }
+
+      .game-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(circle, rgba(0, 245, 255, 0.14), transparent 70%);
+        opacity: 0;
+        transition: opacity 200ms ease;
+        z-index: -1;
+      }
+
+      .game-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(0, 245, 255, 0.45);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+      }
+
+      .game-card:hover::before {
+        opacity: 1;
+      }
+
+      .game-title {
+        font-weight: 600;
+        font-size: 1.1rem;
+      }
+
+      .game-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      .price {
+        font-size: 1.2rem;
+        color: var(--neon-cyan);
+      }
+
+      .rating {
+        color: #f7c948;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        font-size: 0.8rem;
+        color: var(--neon-pink);
+      }
+
+      .cta-card {
+        background: var(--card-bg);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 1.25rem;
+        padding: clamp(1.5rem, 4vw, 2.5rem);
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.5rem;
+        align-items: center;
+      }
+
+      .cta-card h3 {
+        margin: 0 0 0.75rem;
+        font-family: 'Orbitron', sans-serif;
+        color: var(--neon-cyan);
+      }
+
+      footer {
+        margin-top: 3rem;
+        padding: 2rem;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.4rem 0.9rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        font-size: 0.85rem;
+      }
+
+      .search-bar {
+        display: flex;
+        flex: 1;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 999px;
+        padding: 0.4rem 0.75rem;
+        gap: 0.5rem;
+      }
+
+      .search-bar input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        color: #fff;
+        font-size: 0.95rem;
+        outline: none;
+      }
+
+      .cart-toast {
+        position: fixed;
+        bottom: 1.5rem;
+        right: 1.5rem;
+        padding: 0.85rem 1.25rem;
+        border-radius: 1rem;
+        background: rgba(4, 4, 4, 0.9);
+        border: 1px solid rgba(0, 245, 255, 0.4);
+        box-shadow: 0 0 18px rgba(0, 245, 255, 0.32);
+        font-size: 0.95rem;
+        display: none;
+      }
+
+      @media (max-width: 640px) {
+        .nav {
+          flex-direction: column;
+        }
+
+        .nav-links {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .nav-actions {
+          flex-wrap: wrap;
+          width: 100%;
+          justify-content: flex-start;
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-cta {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="nav">
+        <div class="logo">
+          NEON<span>NEXUS</span>
+        </div>
+        <div class="nav-links">
+          <a href="home.html" aria-label="Go to home page">Home</a>
+          <a href="index.html" class="active" aria-label="Go to shop page">Shop</a>
+          <a href="contact.html" aria-label="Go to contact page">Contact</a>
+        </div>
+        <div class="nav-actions">
+          <div class="search-bar">
+            <span>🔍</span>
+            <input
+              type="search"
+              id="search"
+              placeholder="Find your next quest..."
+              aria-label="Search games"
+            />
+          </div>
+          <button class="btn">Wishlist</button>
+          <button class="btn primary" data-role="cart">Cart · 0</button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-text">
+          <p class="pill">
+            <span>⚡</span> Fresh Drops Every Friday
+          </p>
+          <h1>
+            Build your
+            <span>digital arsenal</span>
+          </h1>
+          <p>
+            Shop curated online titles, premium bundles, battle passes, and in-game
+            currencies across PC, console, and mobile. Neon-certified and ready to
+            play instantly.
+          </p>
+          <div class="hero-cta">
+            <button class="btn primary">Browse Featured</button>
+            <button class="btn">Explore Bundles</button>
+          </div>
+        </div>
+        <div class="hero-card" aria-live="polite">
+          <div>
+            <p class="pill">
+              <span>🔥</span> Trending now
+            </p>
+            <h3 style="margin: 0; font-size: 1.4rem">Cyber Drift: Neon Rush</h3>
+            <p style="color: var(--text-muted); margin: 0.5rem 0 0">
+              20% boost on Ultimate Edition + bonus skins.
+            </p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>2.8M</strong>
+              <span>Players online</span>
+            </div>
+            <div class="stat">
+              <strong>4.9★</strong>
+              <span>Community rating</span>
+            </div>
+            <div class="stat">
+              <strong>-35%</strong>
+              <span>Launch promo</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <div>
+            <h2>Featured drops</h2>
+            <p>Handpicked by our curators for every platform.</p>
+          </div>
+          <div class="filters" role="tablist" aria-label="Filter games by genre">
+            <span class="chip active" data-filter="all" role="tab" aria-selected="true"
+              >All</span
+            >
+            <span class="chip" data-filter="action" role="tab">Action</span>
+            <span class="chip" data-filter="rpg" role="tab">RPG</span>
+            <span class="chip" data-filter="strategy" role="tab">Strategy</span>
+            <span class="chip" data-filter="sports" role="tab">Sports</span>
+          </div>
+        </div>
+        <div class="games-grid" id="gamesGrid"></div>
+      </section>
+
+      <section class="genre-section">
+        <div class="section-head">
+          <div>
+            <h2>Browse by genre</h2>
+            <p>Select a lane and see what’s hot right now in each category.</p>
+          </div>
+        </div>
+        <div class="genre-grid" id="genreGrid">
+          <article class="genre-card" data-genre="action">
+            <h3>Action</h3>
+            <p>Fast-paced raids, neon firefights, and co-op assaults.</p>
+            <ul class="genre-list"></ul>
+          </article>
+          <article class="genre-card" data-genre="rpg">
+            <h3>RPG</h3>
+            <p>Expansive universes, lore-rich quests, character arcs.</p>
+            <ul class="genre-list"></ul>
+          </article>
+          <article class="genre-card" data-genre="strategy">
+            <h3>Strategy</h3>
+            <p>Plan every move, command fleets, outsmart every AI.</p>
+            <ul class="genre-list"></ul>
+          </article>
+          <article class="genre-card" data-genre="sports">
+            <h3>Sports</h3>
+            <p>Hyper leagues, futuristic arenas, skill-shot showdowns.</p>
+            <ul class="genre-list"></ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta-card">
+        <div>
+          <h3>Level up your wallet</h3>
+          <p style="color: var(--text-muted); margin-top: 0">
+            Activate NeoPay to split purchases over 4 weeks, unlock exclusive neon
+            skins, and auto-sync your library across devices.
+          </p>
+        </div>
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap">
+          <button class="btn primary" style="flex: 1; min-width: 200px">
+            Activate NeoPay
+          </button>
+          <button class="btn" style="flex: 1; min-width: 200px">
+            Learn More
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <div class="cart-toast" id="cartToast" role="status" aria-live="assertive">
+      Added to cart
+    </div>
+
+    <footer>
+      © <span id="year"></span> Neon Nexus • Powered by gamers, fueled by neon.
+    </footer>
+
+    <script>
+      const GAMES = [
+        {
+          title: 'Cyber Drift: Neon Rush',
+          genre: 'action',
+          price: 49.99,
+          badge: 'Ultimate Edition',
+          rating: 4.9,
+        },
+        {
+          title: 'Mythic Realms: Origins',
+          genre: 'rpg',
+          price: 59.99,
+          badge: 'Story Bundle',
+          rating: 4.8,
+        },
+        {
+          title: 'Quantum Tactician',
+          genre: 'strategy',
+          price: 39.5,
+          badge: 'Battle Pass',
+          rating: 4.7,
+        },
+        {
+          title: 'Turbo Circuit Online',
+          genre: 'sports',
+          price: 34.99,
+          badge: 'Pro League',
+          rating: 4.4,
+        },
+        {
+          title: 'Echoes of Solaris',
+          genre: 'rpg',
+          price: 69.99,
+          badge: 'Collector Pack',
+          rating: 4.9,
+        },
+        {
+          title: 'Gridfall: Reloaded',
+          genre: 'action',
+          price: 44.0,
+          badge: 'Season 7',
+          rating: 4.5,
+        },
+        {
+          title: 'Skyforge Eleven',
+          genre: 'sports',
+          price: 29.99,
+          badge: 'Legends DLC',
+          rating: 4.1,
+        },
+        {
+          title: 'Nebula Command',
+          genre: 'strategy',
+          price: 54.49,
+          badge: 'Galactic Pass',
+          rating: 4.6,
+        },
+        {
+          title: 'Solaris Siege',
+          genre: 'action',
+          price: 52.99,
+          badge: 'Elite Pack',
+          rating: 4.3,
+        },
+        {
+          title: 'Aetherborne Legends',
+          genre: 'rpg',
+          price: 64.99,
+          badge: 'Lore Vault',
+          rating: 4.8,
+        },
+        {
+          title: 'Vortex Vanguard',
+          genre: 'strategy',
+          price: 44.99,
+          badge: 'Command Pack',
+          rating: 4.5,
+        },
+        {
+          title: 'Pulse Arena',
+          genre: 'sports',
+          price: 27.99,
+          badge: 'Championship Kit',
+          rating: 4.2,
+        },
+        {
+          title: 'Nightwave Protocol',
+          genre: 'action',
+          price: 59.99,
+          badge: 'Stealth Ops',
+          rating: 4.7,
+        },
+        {
+          title: 'Arcadia Chronicles',
+          genre: 'rpg',
+          price: 69.99,
+          badge: 'Chronicle Bundle',
+          rating: 4.6,
+        },
+        {
+          title: 'Helix Tactica',
+          genre: 'strategy',
+          price: 38.49,
+          badge: 'War Room',
+          rating: 4.4,
+        },
+        {
+          title: 'Zero Gravity Rally',
+          genre: 'sports',
+          price: 31.99,
+          badge: 'Orbit Cup',
+          rating: 4.1,
+        },
+        {
+          title: 'Nova Breakers',
+          genre: 'action',
+          price: 41.99,
+          badge: 'Impact Pack',
+          rating: 4.0,
+        },
+        {
+          title: 'Titanheart Saga',
+          genre: 'rpg',
+          price: 58.0,
+          badge: 'Heroic Bundle',
+          rating: 4.9,
+        },
+        {
+          title: 'Citadel Directive',
+          genre: 'strategy',
+          price: 47.99,
+          badge: 'Directive Pass',
+          rating: 4.3,
+        },
+        {
+          title: 'Stormrunner League',
+          genre: 'sports',
+          price: 33.49,
+          badge: 'League Pass',
+          rating: 4.2,
+        },
+        {
+          title: 'Chrome Phantom',
+          genre: 'action',
+          price: 45.99,
+          badge: 'Specter Pack',
+          rating: 4.5,
+        },
+        {
+          title: 'Eldertide Echoes',
+          genre: 'rpg',
+          price: 62.49,
+          badge: 'Legends Vault',
+          rating: 4.7,
+        },
+        {
+          title: 'Quantum Bastion',
+          genre: 'strategy',
+          price: 42.5,
+          badge: 'Citadel Kit',
+          rating: 4.4,
+        },
+        {
+          title: 'Velocity Strikers',
+          genre: 'sports',
+          price: 29.49,
+          badge: 'Pro Series',
+          rating: 4.0,
+        },
+        {
+          title: 'Neuroblade Assault',
+          genre: 'action',
+          price: 53.99,
+          badge: 'Assault Pack',
+          rating: 4.6,
+        },
+        {
+          title: 'Runeborn Odyssey',
+          genre: 'rpg',
+          price: 57.49,
+          badge: 'Myth Pack',
+          rating: 4.5,
+        },
+        {
+          title: 'Helmforge Command',
+          genre: 'strategy',
+          price: 36.99,
+          badge: 'Commander Chest',
+          rating: 4.1,
+        },
+        {
+          title: 'Gravity Break',
+          genre: 'sports',
+          price: 28.99,
+          badge: 'Season Ticket',
+          rating: 3.9,
+        },
+        {
+          title: 'Ion Rift',
+          genre: 'action',
+          price: 39.99,
+          badge: 'Rift Pack',
+          rating: 4.2,
+        },
+        {
+          title: 'Myriad Horizon',
+          genre: 'rpg',
+          price: 66.0,
+          badge: 'Horizon Vault',
+          rating: 4.8,
+        },
+        {
+          title: 'Orbital Overwatch',
+          genre: 'strategy',
+          price: 48.99,
+          badge: 'Orbital Pass',
+          rating: 4.3,
+        },
+        {
+          title: 'Shockwave Derby',
+          genre: 'sports',
+          price: 32.5,
+          badge: 'Derby Pack',
+          rating: 4.1,
+        },
+        {
+          title: 'Blitz Circuit',
+          genre: 'action',
+          price: 37.75,
+          badge: 'Hyper Pack',
+          rating: 4.0,
+        },
+        {
+          title: 'Crystal Dominion',
+          genre: 'rpg',
+          price: 71.5,
+          badge: 'Royal Edition',
+          rating: 4.9,
+        },
+        {
+          title: 'Ironclad Architect',
+          genre: 'strategy',
+          price: 35.99,
+          badge: 'Blueprint Pack',
+          rating: 4.2,
+        },
+        {
+          title: 'Vector Volley',
+          genre: 'sports',
+          price: 26.99,
+          badge: 'Elite Court',
+          rating: 3.8,
+        },
+        {
+          title: 'Shatterpoint Nexus',
+          genre: 'action',
+          price: 55.0,
+          badge: 'Nexus Pack',
+          rating: 4.4,
+        },
+        {
+          title: 'Legends of Aurith',
+          genre: 'rpg',
+          price: 63.5,
+          badge: 'Aurith Vault',
+          rating: 4.6,
+        },
+        {
+          title: 'Empire of Axion',
+          genre: 'strategy',
+          price: 41.99,
+          badge: 'Dynasty Pack',
+          rating: 4.3,
+        },
+        {
+          title: 'Hypersprint X',
+          genre: 'sports',
+          price: 30.99,
+          badge: 'Turbo Pass',
+          rating: 4.0,
+        },
+        {
+          title: 'Parallax Raid',
+          genre: 'action',
+          price: 46.49,
+          badge: 'Raid Kit',
+          rating: 4.1,
+        },
+        {
+          title: 'Soulforge Rhapsody',
+          genre: 'rpg',
+          price: 68.99,
+          badge: 'Composer Pack',
+          rating: 4.8,
+        },
+        {
+          title: 'Atlas Front',
+          genre: 'strategy',
+          price: 39.49,
+          badge: 'Frontline Kit',
+          rating: 4.2,
+        },
+        {
+          title: 'Neon Rallycross',
+          genre: 'sports',
+          price: 35.25,
+          badge: 'Cross Pass',
+          rating: 4.2,
+        },
+        {
+          title: 'Circuitbreaker Ops',
+          genre: 'action',
+          price: 44.5,
+          badge: 'Ops Pack',
+          rating: 4.0,
+        },
+        {
+          title: 'Fable of the Void',
+          genre: 'rpg',
+          price: 72.0,
+          badge: 'Voidbound Bundle',
+          rating: 4.9,
+        },
+        {
+          title: 'Polar Dominion',
+          genre: 'strategy',
+          price: 37.99,
+          badge: 'Tundra Pack',
+          rating: 4.1,
+        },
+        {
+          title: 'Starlight Strikers',
+          genre: 'sports',
+          price: 27.49,
+          badge: 'Galaxy League',
+          rating: 3.9,
+        },
+        {
+          title: 'Arc Surge',
+          genre: 'action',
+          price: 42.0,
+          badge: 'Surge Pack',
+          rating: 4.2,
+        },
+        {
+          title: 'Phoenix Arcanum',
+          genre: 'rpg',
+          price: 65.0,
+          badge: 'Arcane Vault',
+          rating: 4.7,
+        },
+        {
+          title: 'Cipher Stronghold',
+          genre: 'strategy',
+          price: 43.25,
+          badge: 'Cipher Pass',
+          rating: 4.3,
+        },
+        {
+          title: 'Dyno Dash',
+          genre: 'sports',
+          price: 24.99,
+          badge: 'Dash Pack',
+          rating: 3.7,
+        },
+        {
+          title: 'Flux Rebellion',
+          genre: 'action',
+          price: 51.49,
+          badge: 'Rebel Pack',
+          rating: 4.5,
+        },
+        {
+          title: 'Mirage Nomads',
+          genre: 'rpg',
+          price: 59.25,
+          badge: 'Nomad Vault',
+          rating: 4.4,
+        },
+        {
+          title: 'Deepcore Directive',
+          genre: 'strategy',
+          price: 40.99,
+          badge: 'Deepcore Pack',
+          rating: 4.2,
+        },
+        {
+          title: 'Thunderline Arena',
+          genre: 'sports',
+          price: 29.0,
+          badge: 'Arena Pass',
+          rating: 3.9,
+        },
+        {
+          title: 'Relic Breakpoint',
+          genre: 'action',
+          price: 47.5,
+          badge: 'Relic Pack',
+          rating: 4.1,
+        },
+        {
+          title: 'Celestia Weave',
+          genre: 'rpg',
+          price: 70.0,
+          badge: 'Weaver Bundle',
+          rating: 4.8,
+        },
+        {
+          title: 'Obsidian Outpost',
+          genre: 'strategy',
+          price: 38.75,
+          badge: 'Outpost Pass',
+          rating: 4.0,
+        },
+        {
+          title: 'Pulsefield Pro',
+          genre: 'sports',
+          price: 26.75,
+          badge: 'Pro Pack',
+          rating: 3.8,
+        },
+        {
+          title: 'Nebula Reckoning',
+          genre: 'action',
+          price: 56.25,
+          badge: 'Reckoning Kit',
+          rating: 4.4,
+        },
+        {
+          title: 'Mythspire Covenant',
+          genre: 'rpg',
+          price: 67.5,
+          badge: 'Covenant Pack',
+          rating: 4.7,
+        },
+        {
+          title: 'Solar Wardens',
+          genre: 'strategy',
+          price: 45.0,
+          badge: 'Guardian Pass',
+          rating: 4.3,
+        },
+        {
+          title: 'Quantum Goal',
+          genre: 'sports',
+          price: 31.5,
+          badge: 'Goal Pack',
+          rating: 4.0,
+        },
+        {
+          title: 'Blade Nova',
+          genre: 'action',
+          price: 43.95,
+          badge: 'Nova Kit',
+          rating: 4.2,
+        },
+        {
+          title: 'Legion of Veyra',
+          genre: 'rpg',
+          price: 61.8,
+          badge: 'Legion Vault',
+          rating: 4.5,
+        },
+        {
+          title: 'Zenith Siegeborn',
+          genre: 'strategy',
+          price: 46.2,
+          badge: 'Siegeborn Pack',
+          rating: 4.4,
+        },
+        {
+          title: 'Bladecourt Elite',
+          genre: 'sports',
+          price: 32.2,
+          badge: 'Elite Pass',
+          rating: 4.1,
+        },
+        {
+          title: 'Specter Horizon',
+          genre: 'action',
+          price: 48.4,
+          badge: 'Specter Pack',
+          rating: 4.3,
+        },
+        {
+          title: 'Oracle of Thalor',
+          genre: 'rpg',
+          price: 69.25,
+          badge: 'Oracle Vault',
+          rating: 4.8,
+        },
+        {
+          title: 'Runic Stronghold',
+          genre: 'strategy',
+          price: 42.9,
+          badge: 'Runic Pass',
+          rating: 4.2,
+        },
+        {
+          title: 'Solarwind Riders',
+          genre: 'sports',
+          price: 28.6,
+          badge: 'Rider Pack',
+          rating: 3.9,
+        },
+        {
+          title: 'Chromatic Reavers',
+          genre: 'action',
+          price: 52.75,
+          badge: 'Reaver Pack',
+          rating: 4.4,
+        },
+        {
+          title: 'Echo of Lunara',
+          genre: 'rpg',
+          price: 62.35,
+          badge: 'Lunara Bundle',
+          rating: 4.6,
+        },
+        {
+          title: 'Citadel Skies',
+          genre: 'strategy',
+          price: 37.45,
+          badge: 'Sky Pass',
+          rating: 4.1,
+        },
+        {
+          title: 'Hypercourt Legends',
+          genre: 'sports',
+          price: 34.15,
+          badge: 'Legends Pass',
+          rating: 4.0,
+        },
+        {
+          title: 'Tempest Overdrive',
+          genre: 'action',
+          price: 49.8,
+          badge: 'Overdrive Pack',
+          rating: 4.5,
+        },
+        {
+          title: 'Seraphim Tales',
+          genre: 'rpg',
+          price: 66.6,
+          badge: 'Seraph Kit',
+          rating: 4.7,
+        },
+        {
+          title: 'Monolith Protocol',
+          genre: 'strategy',
+          price: 44.4,
+          badge: 'Protocol Pack',
+          rating: 4.3,
+        },
+        {
+          title: 'Photon Blitz',
+          genre: 'sports',
+          price: 27.3,
+          badge: 'Blitz Pack',
+          rating: 3.8,
+        },
+        {
+          title: 'Astral Runners',
+          genre: 'action',
+          price: 46.8,
+          badge: 'Runner Kit',
+          rating: 4.2,
+        },
+        {
+          title: 'Kingdom of Lyra',
+          genre: 'rpg',
+          price: 60.9,
+          badge: 'Crown Vault',
+          rating: 4.5,
+        },
+        {
+          title: 'Frontier Ascend',
+          genre: 'strategy',
+          price: 41.3,
+          badge: 'Ascend Pack',
+          rating: 4.1,
+        },
+        {
+          title: 'Neon Driftball',
+          genre: 'sports',
+          price: 25.7,
+          badge: 'Drift Pass',
+          rating: 3.7,
+        },
+        {
+          title: 'Omega Crusade',
+          genre: 'action',
+          price: 54.6,
+          badge: 'Crusade Pack',
+          rating: 4.4,
+        },
+        {
+          title: 'Saga of Meridiem',
+          genre: 'rpg',
+          price: 64.4,
+          badge: 'Meridiem Bundle',
+          rating: 4.6,
+        },
+        {
+          title: 'Helios Tactician',
+          genre: 'strategy',
+          price: 43.6,
+          badge: 'Helios Pass',
+          rating: 4.2,
+        },
+        {
+          title: 'Arena Nova',
+          genre: 'sports',
+          price: 33.3,
+          badge: 'Season Kit',
+          rating: 4.0,
+        },
+      ];
+
+      const gamesGrid = document.getElementById('gamesGrid');
+      const chips = document.querySelectorAll('.chip');
+      const cartToast = document.getElementById('cartToast');
+      const cartButton = document.querySelector('[data-role="cart"]');
+      const searchInput = document.getElementById('search');
+      const genreCards = document.querySelectorAll('.genre-card');
+
+      let cartCount = 0;
+      let activeFilter = 'all';
+
+      const formatPrice = (value) =>
+        new Intl.NumberFormat('en-US', {
+          style: 'currency',
+          currency: 'USD',
+        }).format(value);
+
+      const renderGames = () => {
+        const query = searchInput.value.trim().toLowerCase();
+
+        const filteredGames = GAMES.filter(({ genre, title }) => {
+          const matchesFilter = activeFilter === 'all' || genre === activeFilter;
+          const matchesSearch = title.toLowerCase().includes(query);
+          return matchesFilter && matchesSearch;
+        });
+
+        gamesGrid.innerHTML = filteredGames
+          .map(
+            (game) => `
+            <article class="game-card">
+              <div class="tag">✨ ${game.badge}</div>
+              <div>
+                <p class="game-title">${game.title}</p>
+                <p class="game-meta">
+                  <span>${game.genre.toUpperCase()}</span>
+                  <span class="rating">★ ${game.rating.toFixed(1)}</span>
+                </p>
+              </div>
+              <div class="game-meta">
+                <span class="price">${formatPrice(game.price)}</span>
+                <button class="btn primary" data-game="${game.title}">
+                  Add
+                </button>
+              </div>
+            </article>
+          `
+          )
+          .join('');
+      };
+
+      const renderGenreLists = () => {
+        genreCards.forEach((card) => {
+          const list = card.querySelector('.genre-list');
+          const genre = card.dataset.genre;
+          const topGames = [...GAMES]
+            .filter((game) => game.genre === genre)
+            .sort((a, b) => b.rating - a.rating)
+            .slice(0, 5);
+
+          list.innerHTML = topGames
+            .map(
+              (game) => `
+              <li>
+                <div>
+                  <strong>${game.title}</strong>
+                  <span>${formatPrice(game.price)}</span>
+                </div>
+                <span>★ ${game.rating.toFixed(1)}</span>
+              </li>
+            `
+            )
+            .join('');
+        });
+      };
+
+      const showToast = (text) => {
+        cartToast.textContent = text;
+        cartToast.style.display = 'block';
+        cartToast.style.opacity = '1';
+        clearTimeout(showToast.timer);
+        showToast.timer = setTimeout(() => {
+          cartToast.style.opacity = '0';
+          cartToast.style.transition = 'opacity 250ms ease';
+          setTimeout(() => (cartToast.style.display = 'none'), 250);
+        }, 2200);
+      };
+
+      gamesGrid.addEventListener('click', (event) => {
+        const button = event.target.closest('button[data-game]');
+        if (!button) return;
+        cartCount += 1;
+        cartButton.textContent = `Cart · ${cartCount}`;
+        showToast(`${button.dataset.game} warped into your cart!`);
+      });
+
+      chips.forEach((chip) =>
+        chip.addEventListener('click', () => {
+          activeFilter = chip.dataset.filter;
+          chips.forEach((c) => {
+            c.classList.toggle('active', c === chip);
+            c.setAttribute('aria-selected', c === chip ? 'true' : 'false');
+          });
+          renderGames();
+        })
+      );
+
+      searchInput.addEventListener('input', () => renderGames());
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+      renderGames();
+      renderGenreLists();
+    </script>
+  </body>
+</html>
+
